@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Buds 经典小组件</string>
+    <string name="widget_label">Galaxy Buds3 Pro 经典 3×1</string>
+    <string name="widget_label_2x1">Galaxy Buds3 Pro 经典 2×1</string>
+    <string name="cradle_short">盒</string>
+    <string name="xposed_desc">为 Galaxy Buds3 Pro 添加 3×1 和 2×1 桌面小组件，查看电量并切换噪声控制模式。</string>
+    <string name="default_device_name">Galaxy Buds3 Pro</string>
+    <string name="disconnected">未连接</string>
+    <string name="waiting_sync">正在同步…</string>
+    <string name="cradle">充电盒</string>
+    <string name="mode_off">关闭</string>
+    <string name="mode_anc">降噪</string>
+    <string name="mode_ambient">环境音</string>
+    <string name="mode_adaptive">自适应</string>
+</resources>

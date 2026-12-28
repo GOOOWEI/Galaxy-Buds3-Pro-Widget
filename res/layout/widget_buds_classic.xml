@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Dynamic CardRenderer bitmap (supports live radius, opacity, and 4 materials) -->
+    <ImageView
+        android:id="@+id/widget_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_card_bg" />
+
+    <!-- Calibrated for HyperOS 480dpi 3x1 box (~252dp x 78dp), total content height ~66dp -->
+    <LinearLayout
+        android:id="@+id/widget_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <!-- Header click target: opens Galaxy Wearable -->
+        <LinearLayout
+            android:id="@+id/widget_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Row 1: Device Name -->
+            <TextView
+                android:id="@+id/tv_device_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="@string/default_device_name"
+                android:textColor="@color/widget_title"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:ellipsize="end" />
+
+            <!-- Row 2: Battery & Charging Status -->
+            <LinearLayout
+                android:id="@+id/battery_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="2dp">
+
+                <ImageView
+                    android:id="@+id/iv_charge_l"
+                    android:layout_width="8dp"
+                    android:layout_height="11dp"
+                    android:layout_marginEnd="1dp"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_charging_light" />
+
+                <TextView
+                    android:id="@+id/tv_bat_l"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="L · "
+                    android:textColor="@color/widget_battery"
+                    android:textSize="11sp"
+                    android:singleLine="true" />
+
+                <ImageView
+                    android:id="@+id/iv_charge_r"
+                    android:layout_width="8dp"
+                    android:layout_height="11dp"
+                    android:layout_marginEnd="1dp"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_charging_light" />
+
+                <TextView
+                    android:id="@+id/tv_bat_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="R --%"
+                    android:textColor="@color/widget_battery"
+                    android:textSize="11sp"
+                    android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/tv_divider"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="  |  "
+                    android:textColor="@color/widget_divider"
+                    android:textSize="10sp"
+                    android:visibility="gone"
+                    android:singleLine="true" />
+
+                <ImageView
+                    android:id="@+id/iv_charge_case"
+                    android:layout_width="8dp"
+                    android:layout_height="11dp"
+                    android:layout_marginEnd="1dp"
+                    android:visibility="gone"
+                    android:src="@drawable/ic_charging_light" />
+
+                <TextView
+                    android:id="@+id/tv_bat_case"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text=""
+                    android:textColor="@color/widget_battery"
+                    android:textSize="11sp"
+                    android:visibility="gone"
+                    android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/tv_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@string/waiting_sync"
+                    android:textColor="@color/widget_battery"
+                    android:textSize="11sp"
+                    android:visibility="gone"
+                    android:singleLine="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Row 3: Classic 6.1 horizontal slider (Off | Ambient | Adaptive | ANC) -->
+        <FrameLayout
+            android:id="@+id/slider_container"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_marginTop="5dp">
+
+            <!-- Soft pill track matching user's 6.1 screenshot -->
+            <ImageView
+                android:id="@+id/slider_track"
+                android:layout_width="match_parent"
+                android:layout_height="15dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/widget_track_light" />
+
+            <!-- 4 mode slots: Off(0) | Ambient(2) | Adaptive(3) | ANC(1) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- Slot 0: Off (mode=0) -->
+                <FrameLayout
+                    android:id="@+id/btn_off"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/mode_off">
+
+                    <ImageView
+                        android:id="@+id/dot_off"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_gravity="start|center_vertical"
+                        android:layout_marginStart="9dp"
+                        android:src="@drawable/widget_dot_light" />
+
+                    <ImageView
+                        android:id="@+id/bg_off"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="start|center_vertical"
+                        android:src="@drawable/widget_btn_active_bg"
+                        android:visibility="invisible" />
+
+                    <ImageView
+                        android:id="@+id/ic_off"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:layout_gravity="start|center_vertical"
+                        android:layout_marginStart="3.5dp"
+                        android:src="@drawable/ic_off"
+                        android:visibility="invisible" />
+                </FrameLayout>
+
+                <!-- Slot 1: Ambient Sound (mode=2) -->
+                <FrameLayout
+                    android:id="@+id/btn_ambient"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/mode_ambient">
+
+                    <ImageView
+                        android:id="@+id/dot_ambient"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/widget_dot_light" />
+
+                    <ImageView
+                        android:id="@+id/bg_ambient"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/widget_btn_active_bg"
+                        android:visibility="invisible" />
+
+                    <ImageView
+                        android:id="@+id/ic_ambient"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_ambient"
+                        android:visibility="invisible" />
+                </FrameLayout>
+
+                <!-- Slot 2: Adaptive (mode=3) -->
+                <FrameLayout
+                    android:id="@+id/btn_adaptive"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/mode_adaptive">
+
+                    <ImageView
+                        android:id="@+id/dot_adaptive"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/widget_dot_light" />
+
+                    <ImageView
+                        android:id="@+id/bg_adaptive"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/widget_btn_active_bg"
+                        android:visibility="invisible" />
+
+                    <ImageView
+                        android:id="@+id/ic_adaptive"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_adapt"
+                        android:visibility="invisible" />
+                </FrameLayout>
+
+                <!-- Slot 3: Active Noise Canceling (mode=1) -->
+                <FrameLayout
+                    android:id="@+id/btn_anc"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/mode_anc">
+
+                    <ImageView
+                        android:id="@+id/dot_anc"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="9dp"
+                        android:src="@drawable/widget_dot_light"
+                        android:visibility="invisible" />
+
+                    <ImageView
+                        android:id="@+id/bg_anc"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:src="@drawable/widget_btn_active_bg" />
+
+                    <ImageView
+                        android:id="@+id/ic_anc"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="3.5dp"
+                        android:src="@drawable/ic_cancel" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

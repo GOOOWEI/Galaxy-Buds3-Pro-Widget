@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#FFF6F6F6</color>
+    <color name="widget_title">#FF010102</color>
+    <color name="widget_battery">#FF333336</color>
+    <color name="widget_track">#FFCFCFD3</color>
+    <color name="widget_dot">#FFA5A5AA</color>
+    <color name="widget_active_start">#FF3576FE</color>
+    <color name="widget_active_end">#FF5D50FE</color>
+    <color name="widget_divider">#FFBDBDC2</color>
+    <color name="widget_charging">#FF1A73E8</color>
+</resources>

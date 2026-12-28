@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="title">
+  <title id="title">Illustration of classic 3 × 1 and compact 2 × 1 home screen widgets with example battery levels</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182753"/><stop offset=".56" stop-color="#315ac6"/><stop offset="1" stop-color="#5994e6"/></linearGradient>
+    <linearGradient id="blue"><stop stop-color="#527fff"/><stop offset="1" stop-color="#6553ef"/></linearGradient>
+    <g id="anc">
+      <circle r="22" fill="url(#blue)"/>
+      <path d="M-10 3V0A10 10 0 0 1 10 0V3M-10 2H-6V9H-9Q-10 9-10 8ZM10 2H6V9H9Q10 9 10 8ZM-2 5H2" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path id="wave" d="M-20 112Q210 400 477 134T1000 156" fill="none" stroke="#b4ddff" stroke-width="1.5"/>
+    <clipPath id="edge"><rect width="960" height="310" rx="32"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)" font-family="system-ui, sans-serif">
+    <rect width="960" height="310" fill="url(#sky)"/>
+    <g opacity=".24"><use href="#wave" y="-48"/><use href="#wave" y="-36"/><use href="#wave" y="-24"/><use href="#wave" y="-12"/><use href="#wave" y="0"/><use href="#wave" y="12"/><use href="#wave" y="24"/><use href="#wave" y="36"/><use href="#wave" y="48"/><use href="#wave" y="60"/><use href="#wave" y="72"/><use href="#wave" y="84"/><use href="#wave" y="96"/></g>
+    <g fill="#e7f0ff" font-size="18" font-weight="600" letter-spacing="2">
+      <text x="62" y="64">3 × 1</text><text x="592" y="64">2 × 1</text>
+    </g>
+    <g transform="translate(56 84)">
+      <rect width="486" height="162" rx="42" fill="#fafcff" fill-opacity=".97"/>
+      <text x="32" y="48" fill="#11203a" font-weight="600" font-size="25">Galaxy Buds3 Pro</text>
+      <text x="32" y="82" fill="#4a5970" font-size="21">L 92%  ·  R 75%   |   充电盒 64%</text>
+      <rect x="32" y="109" width="422" height="26" rx="13" fill="#e2e8f3"/>
+      <g fill="#98a5bc"><circle cx="55" cy="122" r="6"/><circle cx="243" cy="122" r="6"/></g>
+      <use href="#anc" x="431" y="122"/>
+    </g>
+    <g transform="translate(586 84)">
+      <rect width="318" height="162" rx="42" fill="#141e35" fill-opacity=".96"/>
+      <text x="27" y="48" fill="white" font-size="25" font-weight="600">Buds3 Pro</text>
+      <text x="27" y="82" fill="#d2dcef" font-size="21">L · R 88%   |   盒 64%</text>
+      <rect x="27" y="109" width="264" height="26" rx="13" fill="#303e58"/>
+      <g fill="#889aba"><circle cx="49" cy="122" r="6"/><circle cx="159" cy="122" r="6"/></g>
+      <use href="#anc" x="269" y="122"/>
+    </g>
+  </g>
+</svg>

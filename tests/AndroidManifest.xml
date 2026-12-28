@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.goowei.budsclassicwidget.test">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
+    <application android:label="Buds widget integration test" />
+    <instrumentation android:name=".ModeTest" android:targetPackage="com.goowei.budsclassicwidget" />
+</manifest>

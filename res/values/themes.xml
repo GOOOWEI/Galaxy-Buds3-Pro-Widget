@@ -1,0 +1,8 @@
+<resources>
+    <style name="BudsTheme" parent="android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:colorAccent">#346BEB</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>
