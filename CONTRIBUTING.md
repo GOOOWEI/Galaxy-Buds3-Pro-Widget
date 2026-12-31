@@ -1,6 +1,6 @@
 # Contributing · 参与贡献
 
-Use Chinese or English. Start with the [issue templates](https://github.com/GOOOWEI/BudsClassicWidget/issues/new/choose) for reproducible bugs or feature ideas.
+Use Chinese or English. Start with the [issue templates](https://github.com/GOOOWEI/Galaxy-Buds3-Pro-Widget/issues/new/choose) for reproducible bugs or feature ideas.
 
 - Keep patches focused. Run `python build.py test` and `python build.py build` before submitting. Mention the Android, launcher, earbud and plugin versions you actually tested.
 - For changes to connection or mode handling, check case close/open, rapid taps, a missing reply and changes made in Galaxy Wearable. Include relevant tests in `tests/ModeQueueTest.java`.
@@ -9,7 +9,7 @@ Use Chinese or English. Start with the [issue templates](https://github.com/GOOO
 
 ## 中文
 
-欢迎使用中文或英文参与。反馈问题和建议可从[模板](https://github.com/GOOOWEI/BudsClassicWidget/issues/new/choose)开始。
+欢迎使用中文或英文参与。反馈问题和建议可从[模板](https://github.com/GOOOWEI/Galaxy-Buds3-Pro-Widget/issues/new/choose)开始。
 
 - 一次提交集中解决一个问题。提交前运行 `python build.py test` 和 `python build.py build`，并注明实际测试的系统、桌面、耳机和插件版本。
 - 涉及连接和降噪的改动，请检查合盖、开盖、连续点击、无回报和在智能穿戴中切换的情况。在 `tests/ModeQueueTest.java` 补充相关测试。
